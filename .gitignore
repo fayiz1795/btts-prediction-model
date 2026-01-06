@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files (large, regenerable)
+data/raw/*.csv
+data/processed/*.csv
+data/features/*.csv
+
+# Model files (large, regenerable)
+models/*.joblib
+models/*.pkl
+
+# Output files
+outputs/visualizations/*.png
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
