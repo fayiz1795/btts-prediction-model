@@ -190,12 +190,16 @@ class BTTSModelTrainer:
         
         if model_type == "xgboost" and X_val is not None:
             # Use early stopping for XGBoost
+            self.model.set_params(early_stopping_rounds=20)
             self.model.fit(
                 X_train_scaled, y_train,
                 eval_set=[(X_val_scaled, y_val)],
                 verbose=False
             )
-            logger.info(f"XGBoost best iteration: {self.model.best_iteration}")
+            try:
+                logger.info(f"XGBoost best iteration: {self.model.best_iteration}")
+            except AttributeError:
+                logger.info("XGBoost training complete (no early stopping)")
         else:
             self.model.fit(X_train_scaled, y_train)
         

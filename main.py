@@ -30,7 +30,7 @@ def collect_data(args):
         seasons = args.seasons or ["1920", "2021", "2122", "2223", "2324", "2425"]
         df = loader.load_all_seasons(seasons)
     
-    print(f"\n✅ Data collection complete!")
+    print(f"\n[OK] Data collection complete!")
     print(f"   Total matches: {len(df)}")
     print(f"   Date range: {df['date'].min()} to {df['date'].max()}")
 
@@ -41,7 +41,7 @@ def preprocess(args):
     
     df = preprocess_and_save()
     
-    print(f"\n✅ Preprocessing complete!")
+    print(f"\n[OK] Preprocessing complete!")
     print(f"   Clean matches: {len(df)}")
 
 
@@ -51,7 +51,7 @@ def engineer_features(args):
     
     df = engineer_and_save()
     
-    print(f"\n✅ Feature engineering complete!")
+    print(f"\n[OK] Feature engineering complete!")
     print(f"   Matches with features: {len(df)}")
 
 
@@ -66,16 +66,16 @@ def train_model(args):
         trainer = BTTSModelTrainer()
         results = trainer.walk_forward_cv(df)
         
-        print("\n✅ Cross-validation complete!")
-        print(f"   Accuracy: {results['accuracy_mean']:.4f} ± {results['accuracy_std']:.4f}")
-        print(f"   ROC-AUC:  {results['roc_auc_mean']:.4f} ± {results['roc_auc_std']:.4f}")
+        print("\n[OK] Cross-validation complete!")
+        print(f"   Accuracy: {results['accuracy_mean']:.4f} +/- {results['accuracy_std']:.4f}")
+        print(f"   ROC-AUC:  {results['roc_auc_mean']:.4f} +/- {results['roc_auc_std']:.4f}")
     else:
         # Full training
         trainer = train_full_pipeline()
         
         # Show feature importance
         importance = trainer.get_feature_importance()
-        print("\n📊 Top 10 Important Features:")
+        print("\n[INFO] Top 10 Important Features:")
         for _, row in importance.head(10).iterrows():
             print(f"   {row['feature']}: {row['importance']:.4f}")
 
@@ -102,10 +102,10 @@ def predict(args):
     print(f"Confidence:     {result['confidence']*100:.1f}%")
     
     if args.odds:
-        print(f"\n💰 Value Analysis:")
+        print(f"\n[VALUE ANALYSIS]")
         print(f"   Odds:         {result['odds_btts_yes']:.2f}")
         print(f"   Edge:         {result['edge']*100:.2f}%")
-        print(f"   Value Bet:    {'✅ YES' if result['is_value_bet'] else '❌ NO'}")
+        print(f"   Value Bet:    {'YES!' if result['is_value_bet'] else 'NO'}")
         if result.get('is_value_bet'):
             print(f"   Kelly Stake:  {result['kelly_stake_pct']:.2f}% (${result['recommended_stake']:.2f})")
 
@@ -116,32 +116,32 @@ def backtest(args):
     
     results = run_full_backtest()
     
-    print(f"\n✅ Backtest complete!")
+    print(f"\n[OK] Backtest complete!")
     print(f"   Visualizations saved to outputs/visualizations/")
 
 
 def run_pipeline(args):
     """Run the full pipeline: collect -> preprocess -> features -> train."""
-    print("🚀 Running full BTTS pipeline...")
+    print("[START] Running full BTTS pipeline...")
     
     # Step 1: Collect data
-    print("\n📥 Step 1/4: Collecting data...")
+    print("\n[1/4] Collecting data...")
     collect_data(args)
     
     # Step 2: Preprocess
-    print("\n🧹 Step 2/4: Preprocessing...")
+    print("\n[2/4] Preprocessing...")
     preprocess(args)
     
     # Step 3: Feature engineering
-    print("\n⚙️ Step 3/4: Engineering features...")
+    print("\n[3/4] Engineering features...")
     engineer_features(args)
     
     # Step 4: Train model
-    print("\n🤖 Step 4/4: Training model...")
+    print("\n[4/4] Training model...")
     train_model(args)
     
     print("\n" + "="*60)
-    print("✅ FULL PIPELINE COMPLETE!")
+    print("[OK] FULL PIPELINE COMPLETE!")
     print("="*60)
     print("\nNext steps:")
     print("  1. Run backtest:  python main.py backtest")
